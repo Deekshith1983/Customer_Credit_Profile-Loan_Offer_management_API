@@ -1,0 +1,230 @@
+{
+	"info": {
+		"_postman_id": "b3e0d8f0-1a2c-49a8-9b7e-96a84f3c7e4d",
+		"name": "Credit API",
+		"description": "Postman collection for testing the Credit API backend. Contains success and failure cases for all endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Create Customer (Success)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"John Doe\",\n    \"mobile\": \"9876543210\",\n    \"pan\": \"ABCDE1234F\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers"]}
+			}
+		},
+		{
+			"name": "2. Duplicate Customer (Failure)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Jane Doe\",\n    \"mobile\": \"9876543210\",\n    \"pan\": \"XYZZZ9876G\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers"]}
+			}
+		},
+		{
+			"name": "3. Update Credit Score (Success)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cibil_score\": 600\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/credit-score", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "credit-score"]}
+			}
+		},
+		{
+			"name": "4. Update Credit Score Invalid ID (Failure)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cibil_score\": 750\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/999/credit-score", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "999", "credit-score"]}
+			}
+		},
+		{
+			"name": "5. Add Credit Gap (Success)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"factor\": \"High Credit Utilization\",\n    \"current_value\": \"80%\",\n    \"ideal_value\": \"30%\",\n    \"impact\": \"high\",\n    \"estimated_score_gain\": 40,\n    \"action_description\": \"Pay down existing credit card debt.\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/credit-gaps", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "credit-gaps"]}
+			}
+		},
+		{
+			"name": "6. Add Credit Gap Invalid Impact (Failure)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"factor\": \"Late Payments\",\n    \"current_value\": \"3\",\n    \"ideal_value\": \"0\",\n    \"impact\": \"critical\",\n    \"estimated_score_gain\": 50,\n    \"action_description\": \"Pay on time.\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/credit-gaps", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "credit-gaps"]}
+			}
+		},
+		{
+			"name": "7. Resolve Credit Gap (Success)",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/credit-gaps/1/resolve", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["credit-gaps", "1", "resolve"]}
+			}
+		},
+		{
+			"name": "8. Resolve Credit Gap Already Resolved (Failure)",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/credit-gaps/1/resolve", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["credit-gaps", "1", "resolve"]}
+			}
+		},
+		{
+			"name": "9. Create Offer (Success)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lender\": \"Bank XYZ\",\n    \"amount\": 500000,\n    \"interest_rate\": 10.5,\n    \"tenure_months\": 36,\n    \"min_score_required\": 650\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/offers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "offers"]}
+			}
+		},
+		{
+			"name": "10. Create Offer Invalid Amount (Failure)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lender\": \"Bank ABC\",\n    \"amount\": -5000,\n    \"interest_rate\": 10.5,\n    \"tenure_months\": 36,\n    \"min_score_required\": 650\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/offers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "offers"]}
+			}
+		},
+		{
+			"name": "11. List Offers (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/1/offers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "offers"]}
+			}
+		},
+		{
+			"name": "12. List Offers Invalid Customer (Failure)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/999/offers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "999", "offers"]}
+			}
+		},
+		{
+			"name": "13. Verify Locked Offers (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/1/offers?locked=true", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "offers"], "query": [{"key": "locked", "value": "true"}]}
+			}
+		},
+		{
+			"name": "14. Activate Locked Offer (Failure)",
+			"request": {
+				"method": "PATCH",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"active\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/offers/1/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["offers", "1", "status"]}
+			}
+		},
+		{
+			"name": "15. Increase Credit Score (Success)",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cibil_score\": 700\n}"
+				},
+				"url": {"raw": "http://localhost:5000/customers/1/credit-score", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "credit-score"]}
+			}
+		},
+		{
+			"name": "16. Activate Offer (Success)",
+			"request": {
+				"method": "PATCH",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"active\"\n}"
+				},
+				"url": {"raw": "http://localhost:5000/offers/1/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["offers", "1", "status"]}
+			}
+		},
+		{
+			"name": "17. Calculate EMI (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/offers/1/emi", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["offers", "1", "emi"]}
+			}
+		},
+		{
+			"name": "18. Calculate EMI Invalid Offer (Failure)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/offers/999/emi", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["offers", "999", "emi"]}
+			}
+		},
+		{
+			"name": "19. Improvement Summary (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/1/improvement-summary", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "improvement-summary"]}
+			}
+		},
+		{
+			"name": "20. Improvement Summary Invalid Customer (Failure)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/999/improvement-summary", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "999", "improvement-summary"]}
+			}
+		},
+		{
+			"name": "21. Get Credit Profile (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/1/credit-profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "1", "credit-profile"]}
+			}
+		},
+		{
+			"name": "22. Get Credit Profile Invalid Customer (Failure)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {"raw": "http://localhost:5000/customers/999/credit-profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["customers", "999", "credit-profile"]}
+			}
+		}
+	]
+}
